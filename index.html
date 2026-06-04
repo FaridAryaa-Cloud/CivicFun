@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFun: Belajar PKN Seru untuk Anak SD!</title>
+  <meta name="description"
+    content="Media pembelajaran interaktif PKN (Pendidikan Kewarganegaraan) untuk anak Sekolah Dasar dengan game, flashcard, cerita petualangan, dan sertifikat digital!">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Loading Animation Overlay -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-card">
+      <div class="loader-icon">🇮🇩</div>
+      <div class="loader-text">CivicFun</div>
+      <p style="font-weight: 700; color: var(--color-green-dark)">Menyiapkan petualangan belajar...</p>
+      <div class="loader-bar-bg">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Background -->
+  <div class="bg-animated"></div>
+  <div class="floating-shapes">
+    <!-- Floating SVG Shapes for playful children's background -->
+    <svg class="shape shape-1" viewBox="0 0 100 100" fill="#74C69D">
+      <path d="M50 0 L93 25 L93 75 L50 100 L7 75 L7 25 Z" />
+    </svg>
+    <svg class="shape shape-2" viewBox="0 0 100 100" fill="#FFD369">
+      <circle cx="50" cy="50" r="40" />
+    </svg>
+    <svg class="shape shape-3" viewBox="0 0 100 100" fill="#FF9F43">
+      <path d="M50 15 L63 43 L93 43 L70 60 L79 88 L50 71 L21 88 L30 60 L7 43 L37 43 Z" />
+    </svg>
+    <svg class="shape shape-4" viewBox="0 0 100 100" fill="#4EA8DE">
+      <rect x="15" y="15" width="70" height="70" rx="15" />
+    </svg>
+    <svg class="shape shape-5" viewBox="0 0 100 100" fill="#FF6B6B">
+      <path d="M50 20 C60 5, 90 5, 90 40 C90 70, 50 95, 50 95 C50 95, 10 70, 10 40 C10 5, 40 5, 50 20 Z" />
+    </svg>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="mainNavbar">
+    <a href="#hero" class="logo" id="logoLink">
+      <span>🇮🇩</span> CivicFun
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-item active" data-slide="0">Beranda</a></li>
+      <li><a href="#materi" class="nav-item" data-slide="1">Materi</a></li>
+      <li><a href="#flashcard" class="nav-item" data-slide="2">Flashcard</a></li>
+      <li><a href="#game" class="nav-item" data-slide="3">Game</a></li>
+      <li><a href="#story" class="nav-item" data-slide="4">Cerita</a></li>
+      <li><a href="#sertifikat" class="nav-item" data-slide="5">Sertifikat</a></li>
+      <li><a href="#profil" class="nav-item" data-slide="6">Profil</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="audio-btn" id="audioToggleBtn" title="Aktifkan/Matikan Suara">🔊</button>
+    </div>
+  </nav>
+
+  <!-- Side Navigation Dots -->
+  <div class="side-dots">
+    <div class="dot-indicator active" data-slide="0" data-tooltip="Beranda"></div>
+    <div class="dot-indicator" data-slide="1" data-tooltip="Ruang Belajar"></div>
+    <div class="dot-indicator" data-slide="2" data-tooltip="Tebak Flashcard"></div>
+    <div class="dot-indicator" data-slide="3" data-tooltip="Main Game"></div>
+    <div class="dot-indicator" data-slide="4" data-tooltip="Cerita Interaktif"></div>
+    <div class="dot-indicator" data-slide="5" data-tooltip="Dapatkan Sertifikat"></div>
+    <div class="dot-indicator" data-slide="6" data-tooltip="Pengembang"></div>
+  </div>
+
+  <!-- Snap Scroll Container -->
+  <div class="snap-container" id="snapContainer">
+
+    <!-- SLIDE 1 - HERO -->
+    <section class="slide" id="hero">
+      <div class="content-wrapper">
+        <div class="hero-content">
+          <div class="hero-logo-box">
+            <span class="hero-logo-text">🌟 Belajar PKN Seru!</span>
+          </div>
+          <h1 class="hero-title">Ayo Jelajah <span>CivicFun!</span></h1>
+          <p class="hero-desc">Mari berpetualang menjadi pahlawan cilik yang hebat, mandiri, peduli sesama, dan cinta
+            tanah air Indonesia! 🇲🇨</p>
+
+          <!-- Cute Interactive SVG Mascot -->
+          <div class="hero-illustration">
+            <svg viewBox="0 0 200 150" width="100%" height="100%">
+              <!-- Cute mascot cloud with face & indonesian headband -->
+              <ellipse cx="100" cy="80" rx="60" ry="40" fill="#ffffff" stroke="#1B4332" stroke-width="5" />
+              <ellipse cx="60" cy="85" rx="20" ry="15" fill="#ffffff" />
+              <ellipse cx="140" cy="85" rx="20" ry="15" fill="#ffffff" />
+              <!-- Headband Merah Putih -->
+              <rect x="55" y="48" width="90" height="12" fill="#FF6B6B" rx="3" stroke="#1B4332" stroke-width="3" />
+              <rect x="55" y="60" width="90" height="8" fill="#ffffff" rx="2" />
+              <!-- Mascot Eyes -->
+              <circle cx="85" cy="80" r="7" fill="#1B4332" />
+              <circle cx="115" cy="80" r="7" fill="#1B4332" />
+              <circle cx="87" cy="78" r="2.5" fill="#ffffff" />
+              <circle cx="117" cy="78" r="2.5" fill="#ffffff" />
+              <!-- Mascot Smile & Cheeks -->
+              <path d="M 94 92 Q 100 98 106 92" fill="none" stroke="#1B4332" stroke-width="3" stroke-linecap="round" />
+              <circle cx="75" cy="87" r="6" fill="#FF6B6B" opacity="0.6" />
+              <circle cx="125" cy="87" r="6" fill="#FF6B6B" opacity="0.6" />
+              <!-- Little waving hand -->
+              <path d="M 160 80 Q 180 60 175 55 Q 165 52 150 72" fill="#ffffff" stroke="#1B4332" stroke-width="4" />
+              <!-- Little legs -->
+              <rect x="85" y="120" width="10" height="15" fill="#FFD369" rx="3" stroke="#1B4332" stroke-width="3" />
+              <rect x="105" y="120" width="10" height="15" fill="#FFD369" rx="3" stroke="#1B4332" stroke-width="3" />
+            </svg>
+          </div>
+
+          <a href="#materi" class="btn-main" id="startBtn">Mulai Belajar 🚀</a>
+        </div>
+      </div>
+      <div class="scroll-indicator" id="scrollIndicator">
+        <span>Geser ke Bawah</span>
+        <svg viewBox="0 0 24 24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 - MATERI -->
+    <section class="slide" id="materi">
+      <div class="content-wrapper">
+        <h2 class="section-title">📖 Ruang Belajar Seru</h2>
+        <p class="section-subtitle">Pilih kartu materi di bawah ini untuk memulai petualangan pengetahuanmu! Klik salah
+          satu kartu, ya!</p>
+
+        <div class="materi-grid">
+          <!-- Card 1: Pancasila -->
+          <div class="materi-card" id="cardPancasila">
+            <div class="materi-icon">🇮🇩</div>
+            <h3 class="materi-title">Pancasila</h3>
+            <p class="materi-summary">Mengenal 5 dasar negara Indonesia, simbol-simbolnya yang keren, serta nilai
+              kebaikan di dalamnya.</p>
+            <span class="materi-btn">Buka Materi ✨</span>
+          </div>
+
+          <!-- Card 2: Hak & Kewajiban -->
+          <div class="materi-card" id="cardHakKewajiban">
+            <div class="materi-icon">🏠</div>
+            <h3 class="materi-title">Hak & Kewajiban</h3>
+            <p class="materi-summary">Cari tahu hak istimewamu sebagai anak di rumah dan sekolah, serta kewajiban hebat
+              yang harus kamu lakukan.</p>
+            <span class="materi-btn">Buka Materi ✨</span>
+          </div>
+
+          <!-- Card 3: Gotong Royong -->
+          <div class="materi-card" id="cardGotongRoyong">
+            <div class="materi-icon">🤝</div>
+            <h3 class="materi-title">Gotong Royong</h3>
+            <p class="materi-summary">Indahnya bekerja sama, tolong-menolong dengan teman, dan membuat pekerjaan berat
+              menjadi terasa ringan.</p>
+            <span class="materi-btn">Buka Materi ✨</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 - FLASHCARD -->
+    <section class="slide" id="flashcard">
+      <div class="content-wrapper">
+        <h2 class="section-title">⚡ Tebak Cepat Flashcard</h2>
+        <p class="section-subtitle">Ayo latih ingatanmu! Klik kartu di bawah untuk membaliknya dan temukan jawaban sikap
+          yang terpuji! 💡</p>
+
+        <div class="flashcards-container">
+          <!-- Card 1 -->
+          <div class="flashcard-wrapper">
+            <div class="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="card-icon">🕌⛪</div>
+                <div class="card-q">Menghormati Teman Beribadah</div>
+                <span class="card-hint">Klik untuk Balik</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <h4 class="card-ans-title">Toleransi Beragama</h4>
+                <p class="card-ans-desc">Menghormati teman yang sedang berdoa atau beribadah sesuai agama mereka tanpa
+                  mengganggunya.</p>
+                <span class="card-ans-sila">Sila ke-1: Bintang ⭐</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flashcard-wrapper">
+            <div class="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="card-icon">👛</div>
+                <div class="card-q">Menemukan Dompet Teman</div>
+                <span class="card-hint">Klik untuk Balik</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <h4 class="card-ans-title">Sikap Jujur</h4>
+                <p class="card-ans-desc">Segera mengembalikan barang milik orang lain yang kamu temukan, atau
+                  melaporkannya kepada Guru.</p>
+                <span class="card-ans-sila">Sila ke-2: Rantai ⛓️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flashcard-wrapper">
+            <div class="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="card-icon">🩹</div>
+                <div class="card-q">Melihat Teman Terjatuh</div>
+                <span class="card-hint">Klik untuk Balik</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <h4 class="card-ans-title">Sikap Peduli</h4>
+                <p class="card-ans-desc">Membantu menolongnya berdiri dan membawanya ke UKS jika terluka. Tolong sesama
+                  dengan ikhlas!</p>
+                <span class="card-ans-sila">Sila ke-2: Rantai ⛓️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flashcard-wrapper">
+            <div class="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="card-icon">🧹🧹</div>
+                <div class="card-q">Piket Kelas Bersama</div>
+                <span class="card-hint">Klik untuk Balik</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <h4 class="card-ans-title">Persatuan & Kerja Sama</h4>
+                <p class="card-ans-desc">Bekerja sama membersihkan kelas bersama teman agar suasana kelas nyaman dan
+                  menjadi bersih.</p>
+                <span class="card-ans-sila">Sila ke-3: Pohon Beringin 🌳</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flashcard-wrapper">
+            <div class="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="card-icon">🗣️</div>
+                <div class="card-q">Memilih Ketua Kelas</div>
+                <span class="card-hint">Klik untuk Balik</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <h4 class="card-ans-title">Musyawarah Mufakat</h4>
+                <p class="card-ans-desc">Berdiskusi bersama untuk mengambil keputusan secara adil dan menghormati
+                  pendapat teman lain.</p>
+                <span class="card-ans-sila">Sila ke-4: Kepala Banteng 🐂</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flashcard-wrapper">
+            <div class="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="card-icon">🍰</div>
+                <div class="card-q">Membagi Makanan Rata</div>
+                <span class="card-hint">Klik untuk Balik</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <h4 class="card-ans-title">Keadilan Sosial</h4>
+                <p class="card-ans-desc">Membagi makanan atau tugas kelompok secara merata dan adil tanpa
+                  membeda-bedakan teman.</p>
+                <span class="card-ans-sila">Sila ke-5: Padi & Kapas 🌾</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 - GAME -->
+    <section class="slide" id="game">
+      <div class="content-wrapper">
+        <h2 class="section-title">🎮 Sortir Sikap Terpuji</h2>
+        <p class="section-subtitle">Buktikan kemampuanmu! Pilah apakah tindakan yang muncul merupakan Sikap Terpuji atau
+          Sikap Buruk!</p>
+
+        <div class="game-container">
+          <!-- Game Start Screen -->
+          <div class="game-screen-start" id="gameStartScreen">
+            <div class="game-mascot">🏆</div>
+            <h3>Petualangan Pahlawan Cilik</h3>
+            <p>Ada 5 situasi yang akan muncul. Pilih tombol <strong>Sikap Terpuji 👍</strong> atau <strong>Sikap Buruk
+                👎</strong> dengan tepat untuk mengumpulkan skor tertinggi!</p>
+            <button class="btn-main" id="startGameBtn">Mulai Bermain! 🎮</button>
+          </div>
+
+          <!-- Game Active Screen -->
+          <div class="game-screen-active" id="gameActiveScreen">
+            <div class="game-header-bar">
+              <div class="game-progress-box">Pertanyaan: <span id="gameCurrentQ">1</span>/5</div>
+              <div class="game-score-box">Skor: <span id="gameScoreVal">0</span> ⭐</div>
+            </div>
+
+            <div class="game-card-area">
+              <div class="game-action-card" id="gameActionCard">
+                <span class="action-icon" id="gameActionIcon">🤝</span>
+                <span id="gameActionText">Menolong teman yang terjatuh dari sepeda.</span>
+              </div>
+            </div>
+
+            <div class="game-buttons-area">
+              <button class="btn-choice btn-choice-yes" id="btnYes">Sikap Terpuji 👍</button>
+              <button class="btn-choice btn-choice-no" id="btnNo">Sikap Buruk 👎</button>
+            </div>
+          </div>
+
+          <!-- Game End Screen -->
+          <div class="game-screen-end" id="gameEndScreen">
+            <div class="trophy-icon">👑</div>
+            <h3>Hore! Kamu Selesai Bermain!</h3>
+            <p style="font-weight: 700; color: var(--color-green-dark)">Skor akhir yang kamu kumpulkan adalah:</p>
+            <div class="game-end-score"><span id="gameFinalScore">0</span> / 100 Poin</div>
+            <div>
+              <button class="btn-main" id="restartGameBtn" style="margin-right: 10px;">Main Lagi 🔄</button>
+              <a href="#sertifikat" class="btn-main" id="goCertBtn"
+                style="background-color: var(--color-orange); color: white;">Lihat Sertifikat 🏆</a>
+            </div>
+          </div>
+
+          <!-- Dynamic Sound feedback & correction -->
+          <div class="game-feedback" id="gameFeedback">
+            <div class="feedback-icon" id="feedbackIcon">🎉</div>
+            <div class="feedback-title" id="feedbackTitle">Hebat! Benar Sekali!</div>
+            <div class="feedback-desc" id="feedbackDesc">Tindakan ini sesuai dengan pengamalan Sila Pancasila.</div>
+            <button class="btn-main" id="nextQuestBtn">Lanjut! ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 - INTERACTIVE STORY -->
+    <section class="slide" id="story">
+      <div class="content-wrapper">
+        <h2 class="section-title">🎭 Cerita Pilihan Hebat</h2>
+        <p class="section-subtitle">Bantu Dika mengambil pilihan terbaik sepanjang hari. Keputusanmu menentukan jalannya
+          cerita! 🌟</p>
+
+        <div class="story-container">
+          <div class="story-header">
+            <span>Petualangan Kebajikan Dika</span>
+            <span id="storyProgress">Bagian 1 dari 2</span>
+          </div>
+
+          <div class="story-scene-wrapper">
+            <!-- Left Panel: Avatar & reaction -->
+            <div class="story-avatar-box">
+              <div class="story-avatar" id="storyAvatar">👦</div>
+              <div class="story-avatar-name">Dika</div>
+            </div>
+
+            <!-- Right Panel: Dialog & Choices -->
+            <div class="story-dialog-box">
+              <p class="story-text" id="storyText">Dika sedang berjalan menuju gerbang sekolah. Tiba-tiba, ia melihat
+                beberapa botol plastik kosong berserakan di rumput dekat taman sekolah. Apa yang sebaiknya Dika lakukan?
+              </p>
+
+              <div class="story-choices-area" id="storyChoicesArea">
+                <!-- Choices generated dynamically via Javascript -->
+                <button class="btn-story-choice" data-choice="A">
+                  <span>🚮</span> Membiarkannya saja karena bel sekolah akan segera berbunyi.
+                </button>
+                <button class="btn-story-choice" data-choice="B">
+                  <span>🗑️</span> Memungut botol itu lalu membuangnya ke tempat sampah terdekat.
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 - SERTIFIKAT -->
+    <section class="slide" id="sertifikat">
+      <div class="content-wrapper">
+        <h2 class="section-title">🏆 Sertifikat Kelulusanmu</h2>
+        <p class="section-subtitle">Masukkan namamu di bawah ini untuk membuat sertifikat digital keren sebagai bukti
+          prestasimu belajar PKN!</p>
+
+        <div class="sertif-layout">
+          <!-- Form Input Panel -->
+          <div class="sertif-form-panel">
+            <h3>Tulis Namamu di Sini:</h3>
+            <p>Sertifikat ini akan merekam skor game terbaikmu!</p>
+            <input type="text" class="input-name" id="userNameInput" placeholder="Contoh: Budi Santoso" maxlength="25">
+            <button class="btn-main" id="downloadCertBtn" style="width: 100%; justify-content: center;">
+              <span>💾</span> Unduh Sertifikat (PNG)
+            </button>
+          </div>
+
+          <!-- Visual Preview Panel -->
+          <div class="sertif-preview-panel">
+            <div class="cert-visual-card" id="certVisual">
+              <!-- Corner Decors -->
+              <div class="cert-corner cert-corner-tl"></div>
+              <div class="cert-corner cert-corner-tr"></div>
+              <div class="cert-corner cert-corner-bl"></div>
+              <div class="cert-corner cert-corner-br"></div>
+
+              <div class="cert-header">Sertifikat Penghargaan</div>
+              <div class="cert-title">Anak Hebat Pancasila</div>
+              <div class="cert-subtitle">Diberikan Kepada Siswa Teladan:</div>
+
+              <div class="cert-name" id="certNameText">BUDI SANTOSO</div>
+
+              <div class="cert-award-text">
+                Telah berhasil menyelesaikan seluruh materi pembelajaran CivicFun dengan baik dan mengumpulkan nilai
+                Game sebesar
+                <strong id="certScoreText">100</strong> Poin!
+              </div>
+
+              <div class="cert-footer-row">
+                <div class="cert-stamp">LULUS ⭐ OK</div>
+                <div class="cert-sign">
+                  <div class="cert-sign-pic">Guru CivicFun</div>
+                  Ibu Guru Ayu, S.Pd.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 - PROFIL -->
+    <section class="slide" id="profil">
+      <div class="content-wrapper">
+        <h2 class="section-title">✨ Tim Pengembang CivicFun</h2>
+        <p class="section-subtitle">Halo! Kami adalah tim kreatif di balik pembuatan game edukasi seru CivicFun ini.
+          Semoga bermanfaat!</p>
+
+        <div class="profiles-grid">
+          <!-- Profile 1 -->
+          <div class="profile-card">
+            <div class="profile-avatar-wrapper">
+              <div class="profile-avatar">🧑🏻‍💼</div>
+            </div>
+            <h3 class="profile-name">Faisal Rizky Ramadhandi</h3>
+            <span class="profile-role">Lead Developer</span>
+            <p class="profile-desc">Mengembangkan core engine, database game, logika cerita, dan integrasi canvas
+              sertifikat.</p>
+            <div class="profile-socials">
+              <a href="#" class="social-icon">🌐</a>
+              <a href="#" class="social-icon">🐙</a>
+              <a href="#" class="social-icon">👔</a>
+            </div>
+          </div>
+
+          <!-- Profile 2 -->
+          <div class="profile-card">
+            <div class="profile-avatar-wrapper">
+              <div class="profile-avatar">🧑🏻‍💻</div>
+            </div>
+            <h3 class="profile-name">Farid Aryajati</h3>
+            <span class="profile-role">UI/UX Designer</span>
+            <p class="profile-desc">Merancang ilustrasi lucu, animasi, skema warna soft-gradient, dan micro-interaction
+              ramah anak.</p>
+            <div class="profile-socials">
+              <a href="#" class="social-icon">🎨</a>
+              <a href="#" class="social-icon">📸</a>
+              <a href="#" class="social-icon">👔</a>
+            </div>
+          </div>
+
+          <!-- Profile 3 -->
+          <div class="profile-card">
+            <div class="profile-avatar-wrapper">
+              <div class="profile-avatar">👩🏻‍🏫</div>
+            </div>
+            <h3 class="profile-name">Dr. Dinie Anggraeni Dewi, M.Pd.</h3>
+            <span class="profile-role">Kurator Materi</span>
+            <p class="profile-desc">Sebagai Dosen Pengampu Mata Kuliah Pendidikan Kewarganegaraan</p>
+            <div class="profile-socials">
+              <a href="#" class="social-icon">📚</a>
+              <a href="#" class="social-icon">📧</a>
+              <a href="#" class="social-icon">👔</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-credits">
+          <p>© 2026 CivicFun Indonesia. Dibuat dengan 💚 untuk Pendidikan Anak Bangsa.</p>
+        </div>
+      </div>
+    </section>
+
+  </div> <!-- End Snap Container -->
+
+  <!-- ==========================================================================
+       MODALS FOR DETAILED MATERI (SLIDE 2)
+       ========================================================================== -->
+
+  <!-- 1. PANCASILA MODAL -->
+  <div class="modal-overlay" id="modalPancasila">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalPancasila')">×</button>
+      <div class="modal-header">
+        <div class="modal-header-icon">🇮🇩</div>
+        <div>
+          <h3 class="modal-header-title">Belajar Pancasila</h3>
+          <p style="font-weight: 700; color: var(--color-orange)">Dasar Negara Kita yang Hebat!</p>
+        </div>
+      </div>
+
+      <div class="materi-tabs">
+        <button class="materi-tab-btn active" onclick="switchTab(this, 'pancasila-tab-1')">Apa itu Pancasila?</button>
+        <button class="materi-tab-btn" onclick="switchTab(this, 'pancasila-tab-2')">Butir & Simbol Sila</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1 -->
+        <div class="materi-tab-content active" id="pancasila-tab-1">
+          <p style="margin-bottom: 15px; font-weight: 700;">Halo pahlawan cilik! Tahukah kamu apa itu Pancasila?</p>
+          <p style="margin-bottom: 15px;"><strong>Pancasila</strong> berasal dari dua kata bahasa Sansekerta:
+            <strong>Panca</strong> berarti lima, dan <strong>Sila</strong> berarti sendi, dasar, atau peraturan tingkah
+            laku yang penting dan baik.
+          </p>
+          <p style="margin-bottom: 15px;">Jadi, Pancasila adalah <strong>lima dasar negara</strong> Indonesia. Pancasila
+            digambarkan dengan lambang burung Garuda Pancasila yang gagah perkasa. Di dadanya terdapat perisai berisi 5
+            simbol sila negara kita!</p>
+          <div
+            style="background-color: var(--color-green-light); border: var(--border-thin); border-radius: 15px; padding: 15px; font-weight: 700; text-align: center; color: var(--color-green-dark)">
+            "Pancasila mengajarkan kita untuk selalu berbuat baik, rukun dengan teman, jujur, serta cinta tanah air!"
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="materi-tab-content" id="pancasila-tab-2">
+          <div class="pancasila-list">
+            <div class="pancasila-item">
+              <div class="sila-num">1</div>
+              <div class="sila-symbol">⭐</div>
+              <div class="sila-text"><strong>Ketuhanan Yang Maha Esa</strong><br><span
+                  style="color: #666; font-size: 0.85rem">Artinya: Berdoa kepada Tuhan, menghormati teman yang beda
+                  agama.</span></div>
+            </div>
+            <div class="pancasila-item">
+              <div class="sila-num">2</div>
+              <div class="sila-symbol">⛓️</div>
+              <div class="sila-text"><strong>Kemanusiaan yang Adil dan Beradab</strong><br><span
+                  style="color: #666; font-size: 0.85rem">Artinya: Suka menolong teman yang kesulitan, bersikap sopan
+                  santun.</span></div>
+            </div>
+            <div class="pancasila-item">
+              <div class="sila-num">3</div>
+              <div class="sila-symbol">🌳</div>
+              <div class="sila-text"><strong>Persatuan Indonesia</strong><br><span
+                  style="color: #666; font-size: 0.85rem">Artinya: Cinta tanah air, bangga dengan budaya Indonesia,
+                  kompak bekerja sama.</span></div>
+            </div>
+            <div class="pancasila-item">
+              <div class="sila-num">4</div>
+              <div class="sila-symbol">🐂</div>
+              <div class="sila-text"><strong>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam
+                  Permusyawaratan/Perwakilan</strong><br><span style="color: #666; font-size: 0.85rem">Artinya:
+                  Menyelesaikan masalah dengan musyawarah/berdiskusi, tidak memaksakan kehendak.</span></div>
+            </div>
+            <div class="pancasila-item">
+              <div class="sila-num">5</div>
+              <div class="sila-symbol">🌾</div>
+              <div class="sila-text"><strong>Keadilan Sosial bagi Seluruh Rakyat Indonesia</strong><br><span
+                  style="color: #666; font-size: 0.85rem">Artinya: Bersikap adil, menghargai karya teman, mau menabung &
+                  hemat.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HAK & KEWAJIBAN MODAL -->
+  <div class="modal-overlay" id="modalHakKewajiban">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalHakKewajiban')">×</button>
+      <div class="modal-header">
+        <div class="modal-header-icon">🏠🏫</div>
+        <div>
+          <h3 class="modal-header-title">Hak & Kewajiban Anak</h3>
+          <p style="font-weight: 700; color: var(--color-orange)">Keseimbangan Keren dalam Hidup Kita!</p>
+        </div>
+      </div>
+
+      <div class="materi-tabs">
+        <button class="materi-tab-btn active" onclick="switchTab(this, 'hak-tab-1')">Apa itu Hak & Kewajiban?</button>
+        <button class="materi-tab-btn" onclick="switchTab(this, 'hak-tab-2')">Hak & Kewajiban Kita</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1 -->
+        <div class="materi-tab-content active" id="hak-tab-1">
+          <p style="margin-bottom: 15px; font-weight: 700;">Yuk belajar membedakan Hak dan Kewajiban!</p>
+          <p style="margin-bottom: 15px;"><strong>Hak</strong> adalah segala sesuatu yang <strong>harus kita
+              dapatkan</strong> sejak lahir. Hak membantu kita tumbuh dengan bahagia dan sehat!</p>
+          <p style="margin-bottom: 15px;"><strong>Kewajiban</strong> adalah segala sesuatu yang <strong>wajib kita
+              lakukan</strong> dengan penuh rasa tanggung jawab. Kewajiban membuat kita menjadi anak yang berguna dan
+            disiplin!</p>
+          <div
+            style="background-color: var(--color-yellow); border: var(--border-thin); border-radius: 15px; padding: 15px; font-weight: 700; text-align: center; color: var(--color-green-dark)">
+            "Ingat! Laksanakan Kewajibanmu terlebih dahulu, baru kemudian mintalah Hakmu dengan sopan! Keduanya harus
+            seimbang!"
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="materi-tab-content" id="hak-tab-2">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- Box Hak -->
+            <div style="background: white; border: var(--border-thin); border-radius: 16px; padding: 15px;">
+              <h4
+                style="color: var(--color-orange); font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 10px; text-align: center;">
+                🎁 Hak Anak</h4>
+              <ul class="list-lucu">
+                <li>Mendapatkan kasih sayang dari Ayah & Ibu di rumah.</li>
+                <li>Mendapat makanan bergizi dan pakaian yang layak.</li>
+                <li>Belajar dengan tenang dan dibimbing Guru di sekolah.</li>
+                <li>Bermain dan menyalurkan hobi bersama teman.</li>
+              </ul>
+            </div>
+            <!-- Box Kewajiban -->
+            <div style="background: white; border: var(--border-thin); border-radius: 16px; padding: 15px;">
+              <h4
+                style="color: var(--color-green-soft); font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 10px; text-align: center;">
+                🧹 Kewajiban Anak</h4>
+              <ul class="list-lucu">
+                <li>Membantu orang tua merapikan mainan & kamar.</li>
+                <li>Belajar dengan rajin dan mengerjakan PR tepat waktu.</li>
+                <li>Menghormati orang tua dan menyayangi adik/kakak.</li>
+                <li>Mematuhi peraturan sekolah dan mendengarkan penjelasan Guru.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. GOTONG ROYONG MODAL -->
+  <div class="modal-overlay" id="modalGotongRoyong">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalGotongRoyong')">×</button>
+      <div class="modal-header">
+        <div class="modal-header-icon">🤝🌻</div>
+        <div>
+          <h3 class="modal-header-title">Gotong Royong</h3>
+          <p style="font-weight: 700; color: var(--color-orange)">Bersama-sama Kita Pasti Bisa!</p>
+        </div>
+      </div>
+
+      <div class="materi-tabs">
+        <button class="materi-tab-btn active" onclick="switchTab(this, 'gotong-tab-1')">Keindahan Gotong Royong</button>
+        <button class="materi-tab-btn" onclick="switchTab(this, 'gotong-tab-2')">Contoh & Manfaat</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1 -->
+        <div class="materi-tab-content active" id="gotong-tab-1">
+          <p style="margin-bottom: 15px; font-weight: 700;">Pernahkah kamu mendengar semboyan "Berat sama dipikul,
+            ringan sama dijinjing"?</p>
+          <p style="margin-bottom: 15px;"><strong>Gotong Royong</strong> adalah kegiatan **bekerja bersama-sama** secara
+            sukarela (tanpa mengharapkan imbalan uang) demi kepentingan bersama.</p>
+          <p style="margin-bottom: 15px;">Gotong royong adalah ciri khas bangsa Indonesia yang sangat indah. Gotong
+            royong menunjukkan bahwa kita tidak bisa hidup sendiri dan saling membutuhkan bantuan orang lain dengan rasa
+            kekeluargaan.</p>
+          <div
+            style="background-color: var(--color-green-light); border: var(--border-thin); border-radius: 15px; padding: 15px; font-weight: 700; text-align: center; color: var(--color-green-dark)">
+            "Saat kita gotong royong, tidak boleh membeda-bedakan suku, agama, atau warna kulit. Kita semua bersaudara!
+            🇲🇨"
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="materi-tab-content" id="gotong-tab-2">
+          <p style="font-weight: 800; color: var(--color-green-dark); margin-bottom: 10px;">🌟 Contoh Gotong Royong:</p>
+          <ul class="list-lucu" style="margin-bottom: 20px;">
+            <li>Kerja bakti membersihkan lingkungan RT setiap hari Minggu.</li>
+            <li>Membersihkan saluran air agar tidak terjadi banjir saat musim hujan.</li>
+            <li>Membantu tetangga yang sedang mengadakan acara hajatan atau terkena musibah.</li>
+            <li>Bahu-membahu mendirikan pos ronda atau posyandu.</li>
+          </ul>
+
+          <p style="font-weight: 800; color: var(--color-green-dark); margin-bottom: 10px;">🚀 Manfaat Gotong Royong:
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div
+              style="background: white; border: 2px dashed var(--color-green-soft); padding: 10px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;">
+              ⚡ Pekerjaan berat menjadi cepat selesai dan ringan.
+            </div>
+            <div
+              style="background: white; border: 2px dashed var(--color-green-soft); padding: 10px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;">
+              ❤️ Menumbuhkan rasa persatuan dan kekeluargaan yang erat.
+            </div>
+            <div
+              style="background: white; border: 2px dashed var(--color-green-soft); padding: 10px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;">
+              💰 Menghemat pengeluaran karena dikerjakan bersama tanpa bayaran.
+            </div>
+            <div
+              style="background: white; border: 2px dashed var(--color-green-soft); padding: 10px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;">
+              🌳 Lingkungan menjadi bersih, rapi, indah, dan aman.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript file -->
+  <script src="script.js"></script>
+</body>
+
+</html>
